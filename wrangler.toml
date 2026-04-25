@@ -1,0 +1,32 @@
+name = "cf-ai-cloudify"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[assets]
+directory = "frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[durable_objects.bindings]]
+name = "SESSION_DO"
+class_name = "SessionDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SessionDO"]
+
+[[workflows]]
+name = "migration"
+binding = "MIGRATION_WORKFLOW"
+class_name = "MigrationWorkflow"
+
+[observability]
+enabled = true
+
+# Optional secrets (set via `wrangler secret put`):
+#   CLAUDE_API_KEY  — overrides Llama, uses Anthropic API
+#   GITHUB_TOKEN    — raises GitHub anonymous rate limit from 60→5000/hr

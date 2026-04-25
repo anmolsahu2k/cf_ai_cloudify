@@ -1,0 +1,8 @@
+node_modules
+.dev.vars
+dist
+frontend/dist
+.wrangler
+src/lib/fixtures.ts
+.DS_Store
+*.log

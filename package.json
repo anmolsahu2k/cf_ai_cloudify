@@ -1,0 +1,29 @@
+{
+  "name": "cf_ai_cloudify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-agent migration assistant ported from Cloudify (TartanHacks 2026) to Cloudflare's edge stack.",
+  "scripts": {
+    "build:fixtures": "node scripts/build-fixtures.mjs",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "npm run build:fixtures && npm run build:frontend",
+    "dev:worker": "wrangler dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "npm run build:fixtures && concurrently -n worker,frontend -c blue,green \"npm:dev:worker\" \"npm:dev:frontend\"",
+    "deploy": "npm run build && wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250424.0",
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^4.85.0"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  }
+}
